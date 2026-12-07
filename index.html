@@ -1274,6 +1274,44 @@
     html.xmas-on #hero { padding-top: calc(7rem + 44px); }
   }
 
+
+  /* =========================================
+     STUDIO APP SECTION
+  ========================================= */
+  #studio { background: var(--bg); }
+  .studio-grid { display: grid; grid-template-columns: 1fr minmax(280px, 340px); gap: 3.5rem; align-items: center; }
+  #studio h2 { margin-bottom: 1rem; text-wrap: balance; }
+  #studio h2 em { color: var(--primary-dark); font-style: italic; }
+  .studio-intro { color: var(--ink); font-size: 1.05rem; line-height: 1.6; margin-bottom: 1.75rem; max-width: 560px; }
+  .studio-list { list-style: none; margin: 0 0 2rem; padding: 0; display: grid; gap: 1.1rem; }
+  .studio-list li { display: grid; grid-template-columns: 2rem 1fr; gap: 0.9rem; align-items: start; }
+  .studio-num {
+    width: 2rem; height: 2rem; border-radius: 50%; background: var(--primary); color: var(--surface);
+    font-family: var(--font-head); font-weight: 800; font-size: 0.85rem;
+    display: flex; align-items: center; justify-content: center; margin-top: 0.1rem;
+  }
+  .studio-list h3 { font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-bottom: 0.2rem; }
+  .studio-list p { color: var(--ink-light); font-size: 0.95rem; line-height: 1.5; margin: 0; }
+  .studio-close { font-family: var(--font-head); font-weight: 800; color: var(--primary-dark); font-size: 1.05rem; margin-bottom: 1.25rem; }
+  .studio-video { position: relative; width: 100%; max-width: 340px; margin: 0 auto; }
+  .studio-video video {
+    display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; background: var(--surface);
+    border-radius: 28px; box-shadow: 0 24px 60px rgba(75,70,38,0.28); cursor: pointer;
+  }
+  .studio-video .studio-hint {
+    position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%);
+    background: rgba(75,70,38,0.82); color: var(--surface); font-size: 0.72rem; font-weight: 700;
+    padding: 0.3rem 0.8rem; border-radius: 100px; pointer-events: none; opacity: 0; transition: opacity 0.2s;
+  }
+  .studio-video.is-paused .studio-hint { opacity: 1; }
+  @media (max-width: 860px) {
+    .studio-grid { grid-template-columns: 1fr; gap: 0; }
+    .studio-copy { display: contents; }
+    .studio-copy > .label-tag, .studio-copy > h2, .studio-copy > .studio-intro { order: 1; justify-self: start; }
+    .studio-video { order: 2; max-width: 300px; margin: 0 auto 2.25rem; }
+    .studio-list, .studio-close, .studio-copy > .btn { order: 3; }
+    .studio-copy > .btn { justify-self: start; }
+  }
   /* Christmas offer: shows automatically until the deadline, then disappears (see JS) */
   html:not(.xmas-on) .xmas-only { display: none !important; }
   html.xmas-after18 .xmas-pre18 { display: none !important; }
@@ -1607,6 +1645,7 @@
       <div class="support-block">
         <h3>Additional Resources</h3>
         <ul class="support-list">
+          <li>The Studio app - your content planner, voice-note-to-content tool, Monday trends and daily story sequences, all in your voice</li>
           <li>Custom AI tools built specifically around the Bizfluencer™ frameworks and pre-loaded with your personal brand identity</li>
           <li>3 weekly trends posted in Slack to take away guesswork and keep momentum, with a step-by-step guide on making it relevant to your business</li>
           <li>Bingeable Content Vault with quick, practical tutorials for faster creation</li>
@@ -1622,6 +1661,7 @@
           <li>3 x 1:1 content audits, one every 4 weeks</li>
           <li>Monthly content planning calls</li>
           <li>12 weeks of Slack Hotline support</li>
+          <li>The Studio app</li>
           <li>Custom AI tools</li>
           <li>Bingeable Content Vault</li>
           <li>Meta Ads masterclass</li>
@@ -1637,6 +1677,35 @@
 <!-- =========================================
      ONLY CONTENT STRATEGY STATEMENT
 ========================================= -->
+<!-- =========================================
+     THE STUDIO APP
+========================================= -->
+<section id="studio" class="section-pad" data-section="studio">
+  <div class="container">
+    <div class="studio-grid">
+      <div class="studio-copy reveal">
+        <div class="label-tag label-tag-primary">Included inside BIZFLUENCER™</div>
+        <h2>Brain running on empty? <em>Meet the Studio app.</em></h2>
+        <p class="studio-intro">You know you need to post, but the ideas just aren't coming. The Studio app gets to know you, your voice and your dream clients first, then helps you turn that into content that actually sounds like you.</p>
+        <ul class="studio-list">
+          <li><span class="studio-num">1</span><div><h3>It gets to know you first</h3><p>A quick identity interview captures your voice, your purpose and who your dream client is, so everything you get back sounds like you.</p></div></li>
+          <li><span class="studio-num">2</span><div><h3>It plans your month</h3><p>Your content plan is built around what your audience needs to see before they book, so every post has a job to do.</p></div></li>
+          <li><span class="studio-num">3</span><div><h3>Voice note your messy thoughts</h3><p>Ramble it out and get scroll-stopping content back, in your voice.</p></div></li>
+          <li><span class="studio-num">4</span><div><h3>Fresh trends every Monday</h3><p>Hand-picked trends drop every Monday, pre-written for you with the hook ready to go.</p></div></li>
+          <li><span class="studio-num">5</span><div><h3>Daily stories in one tap</h3><p>Build your daily story sequence at the tap of a button, then add it straight to your planner.</p></div></li>
+        </ul>
+        <p class="studio-close">It's all possible inside the Studio app, included inside BIZFLUENCER™.</p>
+        <a href="https://digitaldais.thrivecart.com/bizfluencer/" class="btn btn-primary">Enrol now</a>
+      </div>
+      <div class="studio-video reveal" id="studio-video">
+        <video id="studio-reel" muted loop playsinline preload="metadata" poster="studio-app-poster.jpg" aria-label="A 47 second video walkthrough of the Studio app: the identity interview, month planner, voice note to content, Monday trends and daily story sequences">
+          <source src="studio-app-reel.mp4" type="video/mp4">
+        </video>
+        <span class="studio-hint" aria-hidden="true">Tap to play</span>
+      </div>
+    </div>
+  </div>
+</section>
 <section class="only-strategy" data-section="only-strategy">
   <div class="container-narrow reveal">
     <div class="label-tag label-tag-highlight" style="margin-bottom:1.5rem;">Timeless</div>
@@ -2015,6 +2084,7 @@
             <li>3 x 1:1 content audits, one every 4 weeks (5-10 minute Loom video)</li>
             <li>Monthly content planning calls</li>
             <li>12 weeks of Slack Hotline support</li>
+            <li>The Studio app - content planner, Monday trends and daily story sequences</li>
             <li>Custom AI tools pre-loaded with your personal brand identity</li>
             <li>Bingeable Content Vault</li>
             <li>Meta Ads masterclass</li>
@@ -2435,6 +2505,31 @@
   }
   tickTimers();
   setInterval(tickTimers, 1000);
+  // =========================================
+  // STUDIO APP VIDEO: plays (muted, looping) when on screen, pauses when off; tap to pause or play
+  // =========================================
+  (function () {
+    var v = document.getElementById('studio-reel'), box = document.getElementById('studio-video');
+    if (!v || !box) return;
+    var hint = box.querySelector('.studio-hint');
+    var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var userPaused = false;
+    function setHint(paused) { box.classList.toggle('is-paused', paused); if (hint) hint.textContent = 'Tap to play'; }
+    function play() { var p = v.play(); if (p && p.catch) p.catch(function () { setHint(true); }); }
+    v.addEventListener('play', function () { setHint(false); });
+    v.addEventListener('pause', function () { if (userPaused || reduce) setHint(true); });
+    v.addEventListener('click', function () {
+      if (v.paused) { userPaused = false; play(); } else { userPaused = true; v.pause(); }
+    });
+    if (reduce) { setHint(true); return; }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { if (!userPaused) play(); } else { v.pause(); }
+        });
+      }, { threshold: 0.35 }).observe(v);
+    } else { play(); }
+  })();
   // =========================================
   // FAQ ACCORDION
   // =========================================
